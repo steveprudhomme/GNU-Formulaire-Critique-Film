@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Please cite this form and its underlying pedagogical sources."
+title: "GNU Formulaire Critique Film"
+type: software
+authors:
+  - name: "GNU Formulaire Critique Film contributors"
+version: 1.0.0
+date-released: 2026-12-30
+license: GPL-3.0-or-later

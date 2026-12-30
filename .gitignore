@@ -1,0 +1,14 @@
+/dist/*
+!/dist/Formulaire-critique-film.fr.pdf
+/build-preview/
+__pycache__/
+.venv/
+*.pyc
+*.aux
+*.log
+*.out
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+.DS_Store
+Thumbs.db
