@@ -4,7 +4,12 @@
 
 Un outil libre et réutilisable pour passer du visionnement à une critique cinématographique argumentée. Conçu en français québécois, il synthétise des guides d'analyse filmique et des ressources pédagogiques francophones.
 
-**[Télécharger le formulaire PDF remplissable](dist/Formulaire-critique-film.fr.pdf)** (14 pages, format Lettre, 97 champs).
+**[Télécharger le formulaire PDF remplissable](https://github.com/steveprudhomme/GNU-Formulaire-Critique-Film/releases/download/v1.0.0/Formulaire-critique-film.fr.pdf)** (14 pages, format Lettre, 97 champs).
+
+
+**[Dépôt Git local intégral (ZIP)](https://github.com/steveprudhomme/GNU-Formulaire-Critique-Film/releases/download/v1.0.0/GNU-Formulaire-Critique-Film-v1.0.0.zip)** | [Version publiée](https://github.com/steveprudhomme/GNU-Formulaire-Critique-Film/releases/tag/v1.0.0).
+
+> Le ZIP contient les 39 fichiers versionnés (y compris sources LaTeX, PDF, notes, scripts, tests et historique Git). La branche principale GitHub reçoit progressivement les fichiers; pour compiler, utiliser le ZIP complet.
 
 ## Utilisation
 
@@ -35,7 +40,7 @@ python tests/test_pdf.py
 
 Sous Windows PowerShell : `powershell -ExecutionPolicy Bypass -File scripts/build.ps1`.
 
-Voir [la compilation](docs/BUILD.md), [la contribution](CONTRIBUTING.md), [le journal des versions](CHANGELOG.md) et [la feuille de route](ROADMAP.md).
+Voir la compilation (\`docs/BUILD.md\` dans le ZIP), [la contribution](CONTRIBUTING.md), [le journal des versions](CHANGELOG.md) et [la feuille de route](ROADMAP.md).
 
 ## Sources, licence et limites
 
