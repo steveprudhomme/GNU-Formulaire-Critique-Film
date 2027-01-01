@@ -1,12 +1,12 @@
 # Cahier des charges — GNU FilmCritic / GNU Formulaire Critique Film
 
-**Révision 2 · 1 janvier 2027 · Application 0.1.0 (prototype) · Formulaire 1.0.0 · Proposition à approuver**
+**Révision 3 · 1 janvier 2027 · Application 0.1.1 (prototype) · Formulaire 1.0.0 · Proposition à approuver**
 
 [English specification](SPECIFICATION.en.md) · [Feuille de route](../ROADMAP.md) · [Conception](design/ARCHITECTURE.md) · [Recette](qa/ACCEPTANCE.md)
 
 ## 1. Définition du problème (indépendante de la solution)
 
-**Source du besoin.** Demandes du propriétaire du projet des 28 décembre 2026 et 1 janvier 2027 : utiliser le formulaire de critique pendant le visionnement, préférer les sources au choix et partager une critique vers Letterboxd. Le formulaire remplissable historique est le point de départ pédagogique, non une contrainte sur la technologie future. Besoins reformulés, à valider avec Steve Prud’Homme et un groupe pilote.
+**Source du besoin.** Demandes du propriétaire du projet des 28 décembre 2026 et 1 janvier 2027 : utiliser le formulaire de critique pendant le visionnement, préférer les sources au choix et partager une critique vers Letterboxd. Précisions du 1 janvier : privilégier l’écran mobile compact de la maquette et pouvoir régler directement le temps atteint dans le film. Le formulaire remplissable historique est le point de départ pédagogique, non une contrainte sur la technologie future. Besoins reformulés, à valider avec Steve Prud’Homme et un groupe pilote.
 
 **Personnes concernées.** Cinéphiles, étudiants et étudiantes, enseignants et critiques amateurs. Lors d’un film en salle ou à domicile, une personne doit noter une impression sans perdre le fil. Une fiche complète demande un effort qui détourne son attention. Après le film, il est difficile de retrouver la scène exacte, de distinguer une observation d’une interprétation et de rassembler les renseignements filmographiques de plusieurs sources. Refaire le texte pour chaque plateforme entraîne des erreurs et du travail répétitif.
 
@@ -24,7 +24,7 @@ Les formulations à la première personne ci-dessous représentent le travail à
 
 | ID | Besoin reformulé |
 |---|---|
-| B-01 | Pendant la séance, je veux noter un détail et le retrouver après, même sans réseau. |
+| B-01 | Pendant la séance, je veux noter un détail, corriger mon repère dans le film et le retrouver après, même sans réseau. |
 | B-02 | Je veux choisir mes sources de données, comparer les renseignements et les corriger. |
 | B-03 | Je veux passer de l’observation à une analyse structurée fondée sur le formulaire. |
 | B-04 | Je veux écrire ma critique personnelle et choisir ma note. |
@@ -110,11 +110,11 @@ Pour chaque scénario, préparer un profil d’essai et des données fictives sa
 **Preuve.** Test mergeFields et examen JSON, puis essai interface.
 
 ### FR-06 · T-FR-06
-**Exigence.** Enregistrer une observation pendant le film avec un repère temporel modifiable.
-**Préparation et action.** Démarrer, pauser, reprendre; régler 00:12:34, choisir catégorie et appréciation; enregistrer « Le plan fixe prolonge l’attente. ». Essayer 00:60:01.
-**Réussite.** Note exacte à 754 s; pause sans progression; temps invalide refusé; aucune dépendance au lecteur vidéo.
+**Exigence.** Enregistrer une observation pendant le film avec un repère temporel. Permettre de toucher ou d’activer le chronomètre pour régler directement la position du film (HH:MM:SS) à tout moment, en marche ou en pause; conserver les commandes de recul et d’avance de 10 s.
+**Préparation et action.** Démarrer, mettre en pause, reprendre; toucher le chronomètre, régler 00:12:34 en pause, choisir catégorie et appréciation; enregistrer « Le plan fixe prolonge l’attente. ». En marche, régler 00:34:26; essayer 00:60:01 et les commandes ±10 s.
+**Réussite.** Note exacte à 754 s; réglage manuel accepté sans modifier les observations antérieures; le chronomètre continue à partir du nouveau temps si en marche, reste fixe si en pause; saisie invalide refusée sans perte; aucune dépendance au lecteur vidéo.
 **Échec.** Tout écart à la réussite ou preuve manquante.
-**Preuve.** Test timer pause and reload; capture de la note et chronologie réelle.
+**Preuve.** Tests timer pause and reload et watch.test.js (0.1.1); capture de la note, réglage manuel et chronologie réelle à vérifier.
 
 ### FR-07 · T-FR-07
 **Exigence.** Calculer la note pondérée selon les dix critères historiques.
@@ -219,11 +219,11 @@ Les cibles nouvelles sont des hypothèses à approuver (D-01). Un essai local ou
 **Preuve.** Rapport axe + vérifications humaines, appareil, navigateur et écarts.
 
 ### NFR-03 · T-NFR-03
-**Exigence.** Permettre une prise de note rapide en situation de visionnement.
-**Préparation et action.** Cinq personnes débutantes, sur téléphone de référence, enregistrent une note courte puis exportent sans assistance.
-**Réussite.** Cible proposée : au moins 4/5 notent en 10 s ou moins et exportent sans aide; aucun blocage.
+**Exigence.** Permettre une prise de note rapide en situation de visionnement. Présenter un écran compact et sombre inspiré de la maquette : grand temps modifiable, commandes de lecture/pause, neuf catégories avec pictogramme et libellé en trois colonnes, champ libre et observations récentes horodatées.
+**Préparation et action.** Vérifier l’écran à 320 px et sur le téléphone de référence; cinq personnes débutantes enregistrent une note courte puis exportent sans assistance. Vérifier les deux langues, le clavier et la correction du minutage.
+**Réussite.** Neuf catégories visibles et identifiables; aucune troncature ni défilement horizontal à 320 px. Cible proposée : au moins 4/5 notent en 10 s ou moins et exportent sans aide; aucun blocage.
 **Échec.** Tout écart à la réussite ou preuve manquante.
-**Preuve.** Temps, réussite, commentaires anonymisés et appareil, sans collecte superflue.
+**Preuve.** watch.test.js pour le rendu logique bilingue, captures à 320 et 393 px; temps, réussite, commentaires anonymisés et appareil, sans collecte superflue.
 
 ### NFR-04 · T-NFR-04
 **Exigence.** Retrouver les brouillons et notes en l’absence de réseau après une première ouverture réussie.

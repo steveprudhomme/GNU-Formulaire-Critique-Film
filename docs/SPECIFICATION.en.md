@@ -1,12 +1,12 @@
 # Requirements specification — GNU FilmCritic / GNU Formulaire Critique Film
 
-**Revision 2 · 1 January 2027 · Application 0.1.0 (prototype) · Form 1.0.0 · Proposed for approval**
+**Revision 3 · 1 January 2027 · Application 0.1.1 (prototype) · Form 1.0.0 · Proposed for approval**
 
 [Spécification française](CAHIER-DES-CHARGES.md) · [Roadmap](../ROADMAP.md) · [Design](design/ARCHITECTURE.md) · [Acceptance](qa/ACCEPTANCE.md)
 
 ## 1. Problem definition (solution-independent)
 
-**Source of need.** The project owner’s requests of 28 December 2026 and 1 January 2027: use the review form during viewing, choose information sources, and share a review to Letterboxd. The historical fillable form is the educational starting point, not a constraint on future technology. Needs are paraphrased, for validation with Steve Prud’Homme and a pilot group.
+**Source of need.** The project owner’s requests of 28 December 2026 and 1 January 2027: use the review form during viewing, choose information sources, and share a review to Letterboxd. Clarification on 1 January: prefer the compact mobile mock-up and allow direct adjustment of the current film time. The historical fillable form is the educational starting point, not a constraint on future technology. Needs are paraphrased, for validation with Steve Prud’Homme and a pilot group.
 
 **People affected.** Film enthusiasts, students, educators and amateur reviewers. During a film in a theatre or at home, people need to capture an impression without losing the thread. A complete form takes effort that distracts from viewing. Afterwards it is hard to find the exact scene, distinguish observation from interpretation, and gather film information from multiple sources. Reworking the text for each platform creates errors and repeated work.
 
@@ -24,7 +24,7 @@ The first-person statements below represent the jobs to be done, not verbatim qu
 
 | ID | Paraphrased need |
 |---|---|
-| B-01 | During the screening, I want to record a detail and retrieve it later, even offline. |
+| B-01 | During the screening, I want to record a detail, correct my position in the film and retrieve the note later, even offline. |
 | B-02 | I want to choose my data sources, compare information and correct it. |
 | B-03 | I want to move from observation to structured analysis based on the form. |
 | B-04 | I want to write my own review and choose my rating. |
@@ -110,11 +110,11 @@ For each scenario, prepare a test profile and fictional data except for an autho
 **Evidence.** mergeFields test and JSON examination, then UI trial.
 
 ### FR-06 · T-FR-06
-**Requirement.** Record an observation during a film with an editable time marker.
-**Setup and action.** Start, pause, resume; set 00:12:34, choose category and assessment; save “Le plan fixe prolonge l’attente.”. Try 00:60:01.
-**Pass.** Exact note at 754 s; no progress during pause; invalid time rejected; no dependency on video player.
+**Requirement.** Record an observation during a film with a time marker. Allow tapping or activating the timer to set the current film position directly (HH:MM:SS) at any time, running or paused; retain 10-second back and forward controls.
+**Setup and action.** Start, pause, resume; tap the timer, set 00:12:34 when paused, choose category and assessment; save “Le plan fixe prolonge l’attente.”. While running, set 00:34:26; try 00:60:01 and ±10 s controls.
+**Pass.** Exact note at 754 s; manual adjustment accepted without changing earlier observations; timer continues from the new value if running and remains fixed if paused; invalid value rejected without loss; no dependency on video player.
 **Fail.** Any deviation from pass or missing evidence.
-**Evidence.** Timer pause and reload test; note screenshot and real timing record.
+**Evidence.** Timer pause and reload and watch.test.js tests (0.1.1); note screenshot, manual adjustment and real timing still to verify.
 
 ### FR-07 · T-FR-07
 **Requirement.** Calculate the weighted score using the ten historical criteria.
@@ -219,11 +219,11 @@ New targets are hypotheses to approve (D-01). Local or simulated trials establis
 **Evidence.** axe report plus human checks, device, browser and findings.
 
 ### NFR-03 · T-NFR-03
-**Requirement.** Enable quick note-taking while watching a film.
-**Setup and action.** Five beginner participants on reference phone save a short note then export without help.
-**Pass.** Proposed target: at least 4/5 record a note within 10 s and export without help; no blocker.
+**Requirement.** Enable quick note-taking while watching a film. Present a compact, dark screen based on the mock-up: large editable time, play/pause controls, nine labeled category pictograms in three columns, free note field and recent timestamped observations.
+**Setup and action.** Check the screen at 320 px and on the reference phone; five beginner participants save a short note then export without help. Check both languages, keyboard and manual time adjustment.
+**Pass.** Nine visible, identifiable categories; no clipping or horizontal scrolling at 320 px. Proposed target: at least 4/5 record a note within 10 s and export without help; no blocker.
 **Fail.** Any deviation from pass or missing evidence.
-**Evidence.** Times, success, anonymized feedback and device, without excess collection.
+**Evidence.** watch.test.js for bilingual logical rendering, captures at 320 and 393 px; times, success, anonymized feedback and device, without excess collection.
 
 ### NFR-04 · T-NFR-04
 **Requirement.** Retrieve drafts and notes without network after first successful opening.
