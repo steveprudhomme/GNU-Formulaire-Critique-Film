@@ -6,6 +6,7 @@ Deux séries de versions indépendantes / Two independent version series. Format
 - Cahiers FR/EN révisés selon guide actuel : 8 besoins, 30 exigences et 30 scénarios traçables; architecture et recette distinctes; critères de réussite/échec, preuves et cibles proposées. / FR/EN specifications revised against current guide: 8 needs, 30 requirements and 30 traceable scenarios; separate design and acceptance; pass/fail, evidence and proposed targets.
 - RFC, revue de livraison et contrôle automatisé de parité des exigences; ROADMAP révisé. / RFCs, handover review and automated requirements parity checks; revised ROADMAP.
 - Application et formulaire inchangés, pas de nouvelle version exécutable ni validation réelle revendiquée. / App and form unchanged, no new executable version or live acceptance claim.
+- [Démonstration publique 0.1.0](https://steveprudhomme.github.io/GNU-Formulaire-Critique-Film/) publiée sur GitHub Pages, navigation FR/EN vérifiée; Wikidata et saisie manuelle. / Published public 0.1.0 demo on GitHub Pages, FR/EN navigation checked; Wikidata and manual entry.
 
 ## Application 0.1.0 — 2027-01-01 — prototype local / Local prototype
 

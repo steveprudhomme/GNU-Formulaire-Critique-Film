@@ -34,7 +34,8 @@ Recette / Acceptance: `npm run verify`; `npm start`; créer une critique, sauveg
 - [ ] Valider un appel réel à chaque API et les limites des clés; respecter les exigences d’attribution (incluant les marques TMDB applicables). / Validate live requests, key limits and attribution.
 - [ ] Importer un CSV d’essai dans Letterboxd, contrôler correspondance, date, doublons et texte; ne pas publier sans confirmation. / Validate actual Letterboxd import, match, date, duplicates and text.
 - [ ] Valider les contacts de maintenance et code de conduite; confirmer DCO. / Confirm maintainer/conduct contacts and DCO.
-- [ ] Publier la branche de travail (écriture API GitHub 403 le 2027-01-01), configurer GitHub Pages et vérifier la démo HTTPS hors ligne. / Publish development branch (GitHub API write 403 on 2027-01-01), set up and test HTTPS demo offline.
+- [x] Publier une [branche de démonstration](https://github.com/steveprudhomme/GNU-Formulaire-Critique-Film/tree/demo/filmcritic-v0.1.0) et [activer GitHub Pages](https://steveprudhomme.github.io/GNU-Formulaire-Critique-Film/) en HTTPS (2027-01-01; déploiement réussi et navigation Avant/Pendant/Après/Exporter FR/EN vérifiée); Wikidata et saisie manuelle, TMDB/OMDb désactivés pour la démo publique. / Publish a demo branch and enable HTTPS Pages (successful deployment and FR/EN screen navigation verified); Wikidata and manual entry; TMDB/OMDb disabled in the public demo.
+- [ ] Recette complète hors ligne et installation PWA, tests réels des sources, synchronisation intégrale de la branche de développement (API GitHub 403). / Full offline and PWA installation acceptance, live source trials, full development-branch synchronization (GitHub API 403).
 
 ### B.1. Révision documentaire r2 (application 0.1.0 inchangée) / Documentation revision r2 (app 0.1.0 unchanged)
 
