@@ -2,6 +2,13 @@
 
 Deux séries de versions indépendantes / Two independent version series. Format inspiré de Keep a Changelog et SemVer.
 
+## Application 0.1.1 — 2027-01-01 — visionnement compact / Compact viewing
+
+### Changed / Modifié
+- Interface de visionnement conforme à la demande de maquette : gris charbon, temps modifiable en touchant le chronomètre, neuf pictogrammes et observations horodatées; progression basée sur la durée renseignée. / Viewing UI based on the mock-up request: charcoal grey, tap-to-edit timer, nine pictograms and timestamped observations; progress based on the entered running time.
+- FR-06 : réglage manuel en marche ou en pause; validation HH:MM:SS, raccourcis ±10 s et conservation des minutages des notes existantes. / Manual time setting while playing or paused; HH:MM:SS validation, ±10 s controls and preservation of existing note timestamps.
+- Cahiers r3, tutoriel et tests FR/EN. Aucun changement de schéma, de données existantes ni du PDF historique. / r3 specifications, tutorial and FR/EN tests. No change to schema, existing data or historical PDF.
+
 ## Non publié / Unreleased — spécification r2 (2027-01-01)
 - Cahiers FR/EN révisés selon guide actuel : 8 besoins, 30 exigences et 30 scénarios traçables; architecture et recette distinctes; critères de réussite/échec, preuves et cibles proposées. / FR/EN specifications revised against current guide: 8 needs, 30 requirements and 30 traceable scenarios; separate design and acceptance; pass/fail, evidence and proposed targets.
 - RFC, revue de livraison et contrôle automatisé de parité des exigences; ROADMAP révisé. / RFCs, handover review and automated requirements parity checks; revised ROADMAP.

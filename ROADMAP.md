@@ -1,6 +1,6 @@
 # Feuille de route / Roadmap
 
-**2027-01-01 — GNU Formulaire Critique Film + GNU FilmCritic — révision documentaire / Documentation revision 2**
+**2027-01-01 — GNU Formulaire Critique Film + GNU FilmCritic — révision documentaire / Documentation revision 3**
 Légende / Legend: [x] livré et vérifié au niveau indiqué / delivered and checked at stated level; [ ] à faire, même si code ébauché / pending even if initial code exists. Les versions du PDF et de l'application sont indépendantes. / PDF and app versions are independent.
 
 ## A. Formulaire / Form v1.0.0 (2026-12-30)
@@ -53,6 +53,16 @@ Recette / Acceptance: `npm run verify`; 8 besoins, 30 exigences (18 FR et 12 NFR
 - [x] Publier le ROADMAP, les cahiers FR/EN et leurs références dans une [branche documentaire GitHub](https://github.com/steveprudhomme/GNU-Formulaire-Critique-Film/tree/docs/filmcritic-spec-r2) distincte, vérifiée le 2027-01-01. / Publish the roadmap, FR/EN specifications and references to a separate documentation branch, verified 2027-01-01.
 - [ ] Synchroniser intégralement r2 et la branche de développement, y compris l’historique et les outils, sans écraser main; permission d’écriture API refusée (403). / Fully synchronize r2 and development branch, including history and tools, without overwriting main; API write permission refused (403).
 
+### B.2. v0.1.1 — écran de visionnement compact / compact viewing screen
+
+Exigences / Requirements: FR-06, NFR-01–03 (T-FR-06, T-NFR-01–03). Demande Steve, 2027-01-01; aucun changement du schéma JSON ni du PDF historique. / Steve’s request, 2027-01-01; no JSON schema or historical PDF change.
+
+- [x] Reprendre la maquette : fond charbon, chronomètre lisible, commandes compactes, neuf pictogrammes avec libellés dans une grille 3 × 3, observation libre et dernières observations horodatées; conserver les appréciations et le mode discret. / Implement the mock-up: charcoal background, readable timer, compact controls, nine labeled pictograms in a 3 × 3 grid, free text and recent timestamped observations; retain assessment and discreet mode.
+- [x] Toucher ou activer le grand chronomètre pour régler HH:MM:SS directement, en marche ou en pause; maintenir ±10 s, refuser un temps invalide et préserver les repères antérieurs; progression réelle si durée connue. / Tap or activate the large timer to set HH:MM:SS directly, running or paused; keep ±10 s, reject invalid time and retain earlier timestamps; show actual progress if duration known.
+- [x] Cahiers des charges r3 FR/EN, tutoriel, tests ciblés du réglage manuel, de la progression et de l’interface bilingue. / FR/EN r3 requirements, tutorial, targeted manual time, progress and bilingual UI tests.
+- [ ] Recette à 320/393 px et sur appareils réels, audit clavier/lecteur d’écran, hors ligne, mesures NFR-03 et validation de la maquette par Steve. / Acceptance at 320/393 px and on real devices, keyboard/screen reader audit, offline, NFR-03 measurements and mock-up approval by Steve.
+- [x] Publier la [démo 0.1.1](https://steveprudhomme.github.io/GNU-Formulaire-Critique-Film/?v=0.1.1) et vérifier sur navigateur réel le réglage manuel en pause et en marche, le rejet de 00:60:01, les notes horodatées préservées et la bascule FR/EN. / Publish demo 0.1.1; verify manual adjustment paused and running, invalid timestamp rejection, retained note times and FR/EN switch in live browser.
+
 ## C. v0.2 — recette mobile et sources / mobile and source acceptance
 
 Responsable / Owner: développement + test utilisateur / development + user testing.
@@ -62,7 +72,7 @@ Exigences / Requirements: FR-01–FR-10; NFR-01–NFR-11 selon matrice; revue D-
 - [ ] Approuver cibles et appareil de référence puis chronométrer NFR-03, NFR-09 et NFR-11; 20 essais de stockage et preuve hors ligne NFR-04. / Approve targets/reference device, time NFR-03, NFR-09 and NFR-11; 20 saves and NFR-04 offline evidence.
 - [ ] Recette indépendante : FR-01–FR-10, qualité M du jalon; preuves et échecs bloquants selon plan. / Independent acceptance: FR-01–FR-10 and milestone M quality; evidence and blockers per plan.
 - [ ] Tests débutant, clavier, contraste, 320 px, zoom, lecteur d’écran, WCAG 2.2 AA + 3.1.5 cible. / Beginner and accessibility trials.
-- [ ] Améliorer mode cinéma, correction de minutage, accès à une main, alternatives au tactile, pause/reprise et modification d'observation. / Improve discreet mode, timestamp correction, one-handed access, editing.
+- [ ] Valider en situation réelle le mode cinéma compact et la correction de minutage 0.1.1; améliorer au besoin l’accès à une main, les alternatives au tactile et la modification d’observation. / Validate compact cinema mode and 0.1.1 timestamp adjustment in real use; improve one-handed access, alternatives to touch and note editing as needed.
 - [ ] Préférences sources persistantes sans clés, ordre de priorité, comparaison de valeurs côte à côte, meilleure gestion d’identités; média de provenance valide. / Persist preferences without keys; priority, comparisons, identity and provenance.
 - [ ] Gestion des quotas, annulation, erreurs réseau, signalement des sources indisponibles, droits de données, relais facultatif. / Quotas, cancellation, network errors, data rights, optional relay.
 - [ ] Adapter recherche par URL Letterboxd/RT avec autorisation officielle ou correspondance manuelle; aucun scraping. / Authorized or manual matching only.
