@@ -1,6 +1,6 @@
-# Document de conception / Architecture design — r2
+# Document de conception / Architecture design — r3
 
-2027-01-01 · Prototype 0.1.0 · Proposition / Proposal. [FR](../CAHIER-DES-CHARGES.md) · [EN](../SPECIFICATION.en.md) · [ADR-0001](../decisions/0001-web-local-first.md)
+2027-01-01 · Prototype 0.1.1 · Proposition / Proposal. [FR](../CAHIER-DES-CHARGES.md) · [EN](../SPECIFICATION.en.md) · [ADR-0001](../decisions/0001-web-local-first.md)
 
 ## Français québécois
 
@@ -11,6 +11,7 @@ B-01 à B-08 définissent les besoins, sans prescrire une technologie. Comparais
 | Composant | Responsabilité, entrée et sortie | Exigences |
 |---|---|---|
 | `web/index.html`, `web/style.css`, `web/src/app.js` | Présenter avant/pendant/après/export; gestes, titre, URL, notes; vues et messages d'erreur | FR-01–06, FR-08, NFR-01–04 |
+| `web/src/watch.js` | Écran compact, pictogrammes originaux, chronomètre accessible, progressions selon durée connue; rendu HTML local sans dépendance | FR-06, NFR-01–03 |
 | `web/src/core.js` | Modèle, chronomètre, fusion, calcul, validation, sérialisation CSV/Markdown/JSON; entrée domaine, résultat pur | FR-02, FR-05–10, NFR-07 |
 | `web/src/db.js` | Lecture/écriture IndexedDB, identité des brouillons; gérer refus/échec à l'interface | FR-01, FR-10, NFR-04/05 |
 | `web/src/providers.js` | Recherche explicite par identifiant/titre, adaptateurs, normalisation et provenance; résultat ou erreur | FR-03–05, FR-15, NFR-09 |
@@ -49,6 +50,7 @@ B-01 to B-08 specify needs without prescribing technology. Options comparison, n
 | Component | Responsibility, input and output | Requirements |
 |---|---|---|
 | `web/index.html`, `web/style.css`, `web/src/app.js` | Before/during/after/export UI; gestures, title, URL, notes; views and error messages | FR-01–06, FR-08, NFR-01–04 |
+| `web/src/watch.js` | Compact screen, original pictograms, accessible timer and progress based on known duration; local HTML rendering without dependencies | FR-06, NFR-01–03 |
 | `web/src/core.js` | Model, timer, merge, scoring, validation, CSV/Markdown/JSON serialization; domain input, pure result | FR-02, FR-05–10, NFR-07 |
 | `web/src/db.js` | IndexedDB read/write, draft identity; handle refusal/failure in UI | FR-01, FR-10, NFR-04/05 |
 | `web/src/providers.js` | Explicit title/ID search, adapters, normalization and provenance; result or error | FR-03–05, FR-15, NFR-09 |
