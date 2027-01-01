@@ -31,10 +31,12 @@ export function filmProgress(duration,seconds){
   return {max,value:Math.min(max,Math.max(0,Number(seconds)||0))};
 }
 
-export function viewingScreen({r,lang,category,kind,noteDraft,discrete,adjustOpen=false,now=Date.now()}){
+export function viewingScreen({r,lang,category,kind,noteDraft,discrete,adjustOpen=false,editing=null,editDraft=null,now=Date.now()}){
   const t=dict[lang], labels=categoryLabels[lang], seconds=elapsed(r,now);
   const time=timecode(seconds), running=r.runningSince!==null, progress=filmProgress(r.film.duration,seconds);
   const notes=[...r.notes].reverse().sort((a,b)=>b.at-a.at);
+  const editor=editing?notes.find(n=>n.id===editing):null;
+  const editForm=n=>`<form id="edit-observation" class="note-editor" data-note-id="${esc(n.id)}"><h3>${t.editingNote}</h3><div class="field"><label for="edit-note-time">${t.editTime}</label><input id="edit-note-time" value="${esc(editDraft?.time??timecode(n.at))}" autocomplete="off" required></div><div class="fields"><div class="field"><label for="edit-note-category">${t.category}</label><select id="edit-note-category">${CATEGORIES.map(k=>`<option value="${k}" ${k===(editDraft?.category??n.category)?'selected':''}>${labels[k]}</option>`).join('')}</select></div><div class="field"><label for="edit-note-kind">${t.kind}</label><select id="edit-note-kind">${['plus','neutral','minus'].map(k=>`<option value="${k}" ${k===(editDraft?.kind??n.kind)?'selected':''}>${t[k]}</option>`).join('')}</select></div></div><div class="field"><label for="edit-note-text">${t.noteText}</label><textarea id="edit-note-text" rows="3">${esc(editDraft?.text??n.text)}</textarea></div><div class="row"><button type="submit" class="primary">${t.saveEdit}</button><button type="button" id="cancel-edit">${t.cancel}</button></div></form>`;
   return `<div class="watch-screen">
     <div class="watch-top"><h1>${t.watchTitle}</h1><button class="ghost watch-discreet" id="discreet" aria-pressed="${discrete}" title="${t.cinemaHint}">${icon('moon')}<span>${t.cinema}</span></button></div>
     <section class="watch-timer" aria-label="${t.filmTimer}">
@@ -63,7 +65,7 @@ export function viewingScreen({r,lang,category,kind,noteDraft,discrete,adjustOpe
       <button id="save-note" class="watch-save primary full">+ ${t.addNote}</button>
     </section>
     <section class="watch-recent" aria-labelledby="watch-recent-heading"><h2 id="watch-recent-heading">${t.recentNotes} <span>${notes.length}</span></h2>
-      <div class="watch-note-list">${notes.map(n=>`<article class="watch-note-item"><time class="watch-note-time">${timecode(n.at)}</time><span class="watch-note-category" title="${esc(labels[n.category]||n.category)}">${icon(n.category)}<span class="visually-hidden">${esc(labels[n.category]||n.category)}</span></span><div class="watch-note-text"><p>${esc(n.text||labels[n.category]||'')}</p><small>${esc(t[n.kind]||t.neutral)}</small></div><button class="ghost watch-note-remove" data-delete-note="${esc(n.id)}" aria-label="${t.removeNote} ${timecode(n.at)}" title="${t.removeNote}">${icon('remove')}</button></article>`).join('')||`<p class="hint">${t.noteEmpty}</p>`}</div>
+      <div class="watch-note-list">${notes.map(n=>`<article class="watch-note-item"><time class="watch-note-time">${timecode(n.at)}</time><span class="watch-note-category" title="${esc(labels[n.category]||n.category)}">${icon(n.category)}<span class="visually-hidden">${esc(labels[n.category]||n.category)}</span></span><div class="watch-note-text"><p>${esc(n.text||labels[n.category]||'')}</p><small>${esc(t[n.kind]||t.neutral)}</small></div><div class="watch-note-actions"><button class="ghost watch-note-remove" data-edit-note="${esc(n.id)}" aria-label="${t.editNote} ${timecode(n.at)}" title="${t.editNote}" aria-expanded="${editor?.id===n.id}">${icon('pencil')}</button><button class="ghost watch-note-remove" data-delete-note="${esc(n.id)}" aria-label="${t.removeNote} ${timecode(n.at)}" title="${t.removeNote}">${icon('remove')}</button></div>${editor?.id===n.id?editForm(n):''}</article>`).join('')||`<p class="hint">${t.noteEmpty}</p>`}</div>
     </section>
     <div class="step-actions watch-finish"><button id="finish" class="ghost">${t.finish} →</button></div>
   </div>`;

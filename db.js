@@ -5,3 +5,6 @@ async function tx(mode,action){const db=await openDB();return new Promise((resol
 export const all=()=>tx('readonly',s=>s.getAll());
 export const put=r=>tx('readwrite',s=>s.put(structuredClone(r)));
 export const remove=id=>tx('readwrite',s=>s.delete(id));
+
+/** Add only missing IDs in one transaction. A competing tab cannot overwrite a review. */
+export async function addMissing(reviews){const db=await openDB();return new Promise((resolve,reject)=>{const transaction=db.transaction('reviews','readwrite'),store=transaction.objectStore('reviews'),added=[];const request=store.getAllKeys();request.onsuccess=()=>{const seen=new Set(request.result);for(const review of reviews){if(seen.has(review.id))continue;seen.add(review.id);store.add(structuredClone(review));added.push(review);}};transaction.oncomplete=()=>resolve(added);transaction.onerror=()=>reject(transaction.error);transaction.onabort=()=>reject(transaction.error||Error('restore aborted'));});}

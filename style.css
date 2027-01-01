@@ -111,3 +111,24 @@ body{background:var(--bg);color:var(--text)}header{background:var(--header)}butt
 :root[data-theme=day] .watch-note-item{border-color:var(--outline)}
 @media(max-width:520px){.header-actions{gap:4px}.header-actions button{padding:6px 7px}.brand{gap:6px}.brand-mark{width:32px;height:32px}.brand-name{font-size:.91rem}.header-actions #theme-switch span{display:none}.format-card{padding:10px;min-height:112px}.score-summary .muted{font-size:.75rem}}
 @media print{html[data-theme],body{color-scheme:light;background:#fff;color:#111}main>.panel{display:none}.report-print{display:block!important}.report-print .preview{color:#111}.report-print h2{color:#111}}
+
+/* Mobile alpha: visible storage status, accessible editing and source comparison. */
+.watch-note-actions{display:flex;flex-direction:column;gap:3px}
+.watch-note-actions button{min-width:44px;min-height:44px}
+.note-editor{grid-column:1/-1;padding:14px;border:1px solid var(--outline);border-radius:9px;background:var(--surface,var(--panel));display:grid;gap:12px}
+.note-editor h3{margin:0}
+.note-editor input,.note-editor select,.note-editor textarea{width:100%}
+.note-editor .row{justify-content:flex-end}
+.app-status{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px 10px;margin:0 0 12px;padding:4px 0;color:var(--muted);font-size:.78rem}
+.app-status [data-state=failed]{color:var(--danger,#f4b0ae);font-weight:650}
+.app-status button{font-size:.8rem;min-height:44px;padding:6px 10px}
+.app-status .network{display:inline}
+.source-priority{list-style:none;margin:5px 0 16px;padding:0;display:grid;gap:5px}
+.source-priority li{display:flex;align-items:center;gap:6px;min-width:0}
+.source-priority li span{flex:1;overflow-wrap:anywhere}
+.source-priority button{min-height:44px;min-width:44px;padding:4px 8px}
+.compare-values{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:6px;margin-top:6px}
+.compare-values small{border:1px solid var(--outline);border-radius:6px;padding:6px;min-width:0;overflow-wrap:anywhere}
+#install-dialog{max-width:min(92vw,430px);max-height:85dvh;overflow:auto;background:var(--panel);color:var(--text);border:1px solid var(--outline);border-radius:14px;padding:20px}
+#install-dialog::backdrop{background:#0009}
+@media print{.app-status,#install-dialog{display:none!important}}
