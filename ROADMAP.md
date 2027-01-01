@@ -1,12 +1,104 @@
 # Feuille de route / Roadmap
 
-- [x] v1.0 : formulaire PDF français interactif, synthèse des notes, bibliographie, sources LaTeX, contrôles automatisés.
-- [x] v1.0: French interactive form, source synthesis, bibliography, LaTeX sources and automated checks.
-- [ ] Traduire le formulaire et les fiches pédagogiques en anglais; vérifier les correspondances des champs.
-- [ ] Translate the form and pedagogical notes into English; verify field parity.
-- [ ] Vérifier directement les vidéos et les métadonnées bibliographiques encore partielles.
-- [ ] Verify the videos and outstanding bibliographic metadata directly.
-- [ ] Tester plusieurs lecteurs PDF sur Windows, macOS, Linux et appareils mobiles; améliorer l'accessibilité clavier et lecteur d'écran.
-- [ ] Test viewers across platforms; improve keyboard and screen-reader accessibility.
-- [ ] Envisager un export Markdown/CSV via un outil libre, sans transmission des données de visionnement.
-- [ ] Consider a local, privacy-preserving Markdown/CSV export tool.
+**2027-01-01 — GNU Formulaire Critique Film + GNU FilmCritic — révision documentaire / Documentation revision 2**
+Légende / Legend: [x] livré et vérifié au niveau indiqué / delivered and checked at stated level; [ ] à faire, même si code ébauché / pending even if initial code exists. Les versions du PDF et de l'application sont indépendantes. / PDF and app versions are independent.
+
+## A. Formulaire / Form v1.0.0 (2026-12-30)
+
+Responsable / Owner: maintenance documentaire / documentation maintenance.
+- [x] PDF français LaTeX remplissable, 14 pages, 97 champs. / Fillable French LaTeX PDF, 14 pages, 97 fields. Test: `python tests/test_pdf.py`.
+- [x] 16 notes pédagogiques et bibliographie UQAM-APA, limites documentées. / 16 pedagogical notes and bibliography, limitations documented.
+- [x] Grille de 10 critères, poids total 100 %. / 10-criterion rubric, 100% total weight.
+- [x] Dépôt local, licence GPL-3.0-or-later, commit initial et étiquette v1.0.0; publication PDF et archive GitHub vérifiée le 2026-12-30. / Local repo, initial commit/tag, public release assets verified.
+- [ ] Synchroniser l'intégralité de l'historique et des fichiers avec GitHub, sans écrasement de commits distants. / Synchronize full history and files with GitHub without overwriting remote commits.
+- [ ] Traduire le PDF et les 16 fiches pédagogiques en anglais, vérifier parité des champs. / Translate PDF and 16 notes, verify field parity.
+- [ ] Revérifier les vidéos et métadonnées incomplètes. / Reverify incomplete source metadata.
+- [ ] Tester PDF lecteurs Windows, macOS, Linux et mobiles; accessibilité clavier et lecteur d'écran. / Test PDF readers and accessibility.
+
+## B. Application / App v0.1.0 — fondations / foundation
+
+Responsable / Owner: maintenance technique / technical maintenance; revue du propriétaire / owner review.
+Livrable / Deliverable: prototype PWA, cahier FR/EN, manuels de démarrage, dépôts et tests.
+Recette / Acceptance: `npm run verify`; `npm start`; créer une critique, sauvegarder et exporter.
+- [x] Restaurer la base Git v1.0.0 et auditer le roadmap; lire le guide privé de projet. / Restore Git baseline, audit roadmap, read private project guide.
+- [x] Cahier des charges bilingue, décisions d’architecture, règles de contribution, sécurité, gouvernance, droits et glossaire. / Bilingual requirements, architecture, contribution, security, governance, rights, glossary.
+- [x] Ébauche exécutable PWA (interface FR/EN, navigation avant/pendant/après/export), test de syntaxe et parité des libellés. / Runnable PWA skeleton, syntax and label parity checked.
+- [x] Modèle JSON v1, persistance IndexedDB implémentée, sauvegarde JSON et restauration validée au niveau modèle. / JSON v1, persistence implemented; backup/restore model tested.
+- [x] Moteur de chronomètre, catégories et grille pondérée (tests unitaires); interface de prise de notes incluse. / Timer/categories/rubric engine tested; viewing UI included.
+- [x] Sélection unique, multiple et manuelle; adaptateurs Wikidata/TMDB/OMDb implémentés, reconnaissance des liens et fusion testées. / Source selection and adapters implemented; URL parsing and merge tested. Quatre tests d’adaptateurs simulés réussis; aucune validation réelle. / Four mocked adapter tests passed; no live validation claim.
+- [x] Export CSV Letterboxd et Markdown, modèle et format testés; liens et copie manuelle; synthèse imprimable. / CSV/Markdown format tested, copy/links and print summary implemented.
+- [x] Manuel FR/EN, cartes DITA et éditions HTML/PDF générées par sous-ensemble local. / FR/EN manuals, DITA maps and local subset renderer.
+- [x] 11 tests du modèle et des connecteurs simulés; vérification du PDF historique et génération des documents FR/EN. / 11 model and mocked connector tests; PDF validation and bilingual docs generation.
+- [x] Modèles d’issues/PR, workflow CI configuré, registre de validation. / Issue/PR templates, CI configured, validation record.
+- [ ] Essai réel de bout en bout dans Chromium; puis iOS/Android et autres navigateurs. / Real end-to-end Chromium then mobile and cross-browser tests.
+- [ ] Valider un appel réel à chaque API et les limites des clés; respecter les exigences d’attribution (incluant les marques TMDB applicables). / Validate live requests, key limits and attribution.
+- [ ] Importer un CSV d’essai dans Letterboxd, contrôler correspondance, date, doublons et texte; ne pas publier sans confirmation. / Validate actual Letterboxd import, match, date, duplicates and text.
+- [ ] Valider les contacts de maintenance et code de conduite; confirmer DCO. / Confirm maintainer/conduct contacts and DCO.
+- [ ] Publier la branche de travail (écriture API GitHub 403 le 2027-01-01), configurer GitHub Pages et vérifier la démo HTTPS hors ligne. / Publish development branch (GitHub API write 403 on 2027-01-01), set up and test HTTPS demo offline.
+
+### B.1. Révision documentaire r2 (application 0.1.0 inchangée) / Documentation revision r2 (app 0.1.0 unchanged)
+
+Objectif / Objective: appliquer la dernière version du guide du propriétaire, du 2027-01-01; distinguer exigences, conception et preuves. / Apply the owner’s latest guide, dated 2027-01-01; separate requirements, design and evidence.
+Responsable / Owner: DOC et DEV pour la rédaction et les tests; Steve (PO) pour approbation; QA à nommer. / DOC and DEV for writing and tests; Steve (PO) for approval; QA to appoint.
+Livrables / Deliverables: [cahier FR](docs/CAHIER-DES-CHARGES.md), [specification EN](docs/SPECIFICATION.en.md), [architecture](docs/design/ARCHITECTURE.md), [plan de recette / acceptance plan](docs/qa/ACCEPTANCE.md), [RFC](docs/rfcs/README.md).
+Recette / Acceptance: `npm run verify`; 8 besoins, 30 exigences (18 FR et 12 NFR), 30 essais uniques, parité FR/EN; PDF et HTML générés, historique et prototype préservés. / 8 needs, 30 requirements (18 FR/12 NFR), 30 unique tests, language parity; PDF and HTML generated; preserve history and prototype.
+
+- [x] Lire la dernière version du guide privé (Drive, modification 2027-01-01) sans le redistribuer. / Read latest private guide without redistributing it.
+- [x] Définir problème sans technologie, public, besoin, périmètre, exclusions, hypothèses et parcours témoin (B-01–B-08). / Define technology-independent problem, audience, need, scope, exclusions, assumptions and reference journey.
+- [x] Conserver FR-01–FR-16 et NFR-01–NFR-10; compléter FR-17–FR-18 et NFR-11–NFR-12; relier à 30 tests avec réussite, échec, preuve, priorité, responsable et jalon. / Preserve existing IDs, append four; link all 30 tests to pass, fail, evidence, priority, owner and milestone.
+- [x] Séparer conception, contrats d'interface, données et règles; plan de recette, conditions bloquantes, RFI/RFP si mandat externe; gabarits RFC originaux et bibliographie. / Separate design, interface contracts, data and rules; acceptance plan, blockers, conditional RFI/RFP, original RFC templates and references.
+- [x] Contrôler la traçabilité et parité dans la commande standard, générer et vérifier les cahiers bilingues. / Check traceability/parity in standard command, generate and inspect bilingual specifications.
+- [ ] Approbation de la base r2 par Steve, nomination des responsables et validation des cibles (D-01; décision proposée 2027-01-15). / Steve’s approval of r2 baseline, appoint owners and validate targets (D-01; proposed decision 2027-01-15).
+- [ ] Synchroniser r2 et la branche de développement sur GitHub sans écraser main; permission d’écriture API refusée le 2027-01-01 (403). / Sync r2 and development branch to GitHub without overwriting main; API write permission refused 2027-01-01 (403).
+
+## C. v0.2 — recette mobile et sources / mobile and source acceptance
+
+Responsable / Owner: développement + test utilisateur / development + user testing.
+Livrable / Deliverable: alpha installable, gestion de conflits fiable.
+Recette / Acceptance: `npm run verify` + `npm run browser-test`; note test à 00:12:34 conservée hors ligne; trois sources autorisées vérifiées (FR-04). / Note retained offline; three authorized providers verified (FR-04).
+Exigences / Requirements: FR-01–FR-10; NFR-01–NFR-11 selon matrice; revue D-01–D-04/D-07/D-08. / FR-01–FR-10; NFR-01–NFR-11 per matrix; review D-01–D-04/D-07/D-08.
+- [ ] Approuver cibles et appareil de référence puis chronométrer NFR-03, NFR-09 et NFR-11; 20 essais de stockage et preuve hors ligne NFR-04. / Approve targets/reference device, time NFR-03, NFR-09 and NFR-11; 20 saves and NFR-04 offline evidence.
+- [ ] Recette indépendante : FR-01–FR-10, qualité M du jalon; preuves et échecs bloquants selon plan. / Independent acceptance: FR-01–FR-10 and milestone M quality; evidence and blockers per plan.
+- [ ] Tests débutant, clavier, contraste, 320 px, zoom, lecteur d’écran, WCAG 2.2 AA + 3.1.5 cible. / Beginner and accessibility trials.
+- [ ] Améliorer mode cinéma, correction de minutage, accès à une main, alternatives au tactile, pause/reprise et modification d'observation. / Improve discreet mode, timestamp correction, one-handed access, editing.
+- [ ] Préférences sources persistantes sans clés, ordre de priorité, comparaison de valeurs côte à côte, meilleure gestion d’identités; média de provenance valide. / Persist preferences without keys; priority, comparisons, identity and provenance.
+- [ ] Gestion des quotas, annulation, erreurs réseau, signalement des sources indisponibles, droits de données, relais facultatif. / Quotas, cancellation, network errors, data rights, optional relay.
+- [ ] Adapter recherche par URL Letterboxd/RT avec autorisation officielle ou correspondance manuelle; aucun scraping. / Authorized or manual matching only.
+- [ ] Tests de fumée, de régression et couverture; CI verte avant fusion. / Smoke/regression and coverage; green CI.
+
+## D. v0.3 — intégration du formulaire / full form integration
+
+Responsable / Owner: LaTeX + développement / LaTeX + development.
+Livrable / Deliverable: schéma complet 97 champs, PDF AcroForm renseigné.
+Recette / Acceptance: `python tests/test_pdf.py` + T-FR-11, T-FR-12, T-FR-17, T-FR-18; valeur et apparence / values and appearances. Revue D-05 / Review D-05.
+- [ ] Trois modes express, standard, approfondi; passer de l'un à l'autre sans perte. / Three depths with lossless promotion.
+- [ ] Lier chaque note à plusieurs champs et trois analyses de séquence; observation, effet, interprétation, jugement distincts. / Map notes to fields and scenes.
+- [ ] Reprendre les 97 champs, repères pédagogiques et validations FR/EN; ajouter export exact PDF LaTeX, annexe de texte long, BibTeX et références APA-UQAM. / Map all fields, export exact PDF, long-text appendix, BibTeX.
+- [ ] Vérifier PDF source inchangé, champs uniques, texte accentué, valeurs et apparences. / Test source integrity, unique fields, accented text, values and appearances.
+- [ ] Comparer les critiques professionnelles Québec, origine, monde; citations, biais, corpus, convergence/divergence. / Professional review comparison and citations.
+
+## E. v0.4 — portabilité et connecteurs / portability and connectors
+
+Responsable / Owner: maintenance connecteurs / connector maintenance.
+Livrable / Deliverable: import/export multiplateforme, SDK documenté.
+Recette / Acceptance: parser CSV, JSON et export Markdown reproductibles; lot pilote vérifié; T-FR-13, T-FR-14, T-FR-15 et régressions FR-09/10. / Reproducible parser and pilot batch; T-FR-13, T-FR-14, T-FR-15 and FR-09/10 regressions.
+- [ ] Importer les critiques et journaux Letterboxd existants; correspondances, dédoublonnage, rapport des non-importés; films, séries, animation. / Import prior diary and reviews, matching, deduplication, failed report, types.
+- [ ] Export individuel et par lot CSV Letterboxd, lien direct + texte adapté, notes sur autres échelles. / Robust individual/batch export; fit target formats.
+- [ ] Export HTML/bloc blogue, PDF final, Markdown, JSON, BibTeX et sauvegarde de bibliothèque. / Full portable exports.
+- [ ] Connecteurs IMDb, Rotten Tomatoes, AlloCiné, Mediafilm et autres seulement selon droits/API; publication directe Letterboxd si autorisation et confirmation explicite. / Authorized integrations only; user-confirmed publishing.
+- [ ] Paramètres de langue, distinction données film vs notes personnelles, éventuels conflits, provenance et dates. / Language, ownership separation and attribution.
+- [ ] Documentation SDK et tests de contrat; vérification des licences et notices. / Connector SDK and contract tests.
+
+## F. v0.5 à 1.0 — stabilisation / stabilization
+
+Responsable / Owner: responsable de version / release maintainer.
+Livrable / Deliverable: publication stable FR/EN, rapports et archives reproductibles. / Stable bilingual release, reproducible reports/archives.
+Recette / Acceptance: test de clonage propre, CI verte, audit accessibilité, manuels FR/EN, versions et archives vérifiées; FR-16, NFR-12, régressions M et décision D-06/RFC. / Clean clone, green CI, accessibility audit, FR/EN manuals, verified versions and archives; FR-16, NFR-12, M regressions and D-06/RFC decision.
+- [ ] Essai de charge T-NFR-12 après approbation des cibles : 100 critiques × 100 notes et export/restauration sans perte. / Load trial after target approval: 100 reviews × 100 notes and lossless export/restore.
+- [ ] Option de synchronisation chiffrée facultative, sans compte imposé (décision d’architecture). / Optional encrypted sync, no mandatory account (ADR).
+- [ ] Contrôles FIRST, couverture, mutation périodique, analyse statique et CodeQL si disponible. / FIRST, coverage, mutation, static analysis, CodeQL if available.
+- [ ] Vérification réelle des appareils et accessibilité; objectifs de langage clair OQLF/CAN-ASC-3.1:2025/ASD-STE100 9, revue bilingue. / Real device/accessibility tests and bilingual plain-language review.
+- [ ] DITA-OT validation complète (DTD, HTML/PDF), relecture débutant, références et registre de droits. / Full DITA-OT validation and novice review.
+- [ ] CI, protection main, versions SemVer, changelog, archives zip et tar.gz, SHA-256, signatures si clé disponible; publication stable. / CI, main protection, SemVer, archives, checksums, signing if key available, stable release.
+
+Les statuts I/V/S/P plus précis figurent dans le [cahier des charges](docs/CAHIER-DES-CHARGES.md) et le [rapport de vérification](docs/qa/VALIDATION.md). / See the [specification](docs/SPECIFICATION.en.md) and validation record.

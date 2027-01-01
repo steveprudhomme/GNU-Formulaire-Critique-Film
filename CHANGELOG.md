@@ -1,6 +1,27 @@
 # Journal des versions / Changelog
 
-## 1.0.0 — 2026-12-30
+Deux séries de versions indépendantes / Two independent version series. Format inspiré de Keep a Changelog et SemVer.
+
+## Non publié / Unreleased — spécification r2 (2027-01-01)
+- Cahiers FR/EN révisés selon guide actuel : 8 besoins, 30 exigences et 30 scénarios traçables; architecture et recette distinctes; critères de réussite/échec, preuves et cibles proposées. / FR/EN specifications revised against current guide: 8 needs, 30 requirements and 30 traceable scenarios; separate design and acceptance; pass/fail, evidence and proposed targets.
+- RFC, revue de livraison et contrôle automatisé de parité des exigences; ROADMAP révisé. / RFCs, handover review and automated requirements parity checks; revised ROADMAP.
+- Application et formulaire inchangés, pas de nouvelle version exécutable ni validation réelle revendiquée. / App and form unchanged, no new executable version or live acceptance claim.
+
+## Application 0.1.0 — 2027-01-01 — prototype local / Local prototype
+
+### Added / Ajouté
+- Interface FR/EN, chronomètre, notes, grille pondérée et rédaction. / FR/EN interface, timer, notes, weighted rubric and writing.
+- Choix des sources, adaptateurs et fusion avec provenance. / Source selection, adapters and provenance-aware merging.
+- Export CSV Letterboxd, Markdown, JSON, synthèse imprimable. / Letterboxd CSV, Markdown, JSON and print summary.
+- Cahier bilingue, ROADMAP, manuels DITA, gouvernance, tests automatisés. / Bilingual specification, roadmap, DITA manuals, governance and automated tests.
+
+### Security / Sécurité
+- Pas de clé persistante, pas de collecte de compte, recherches explicites. / No persistent keys, no account collection, explicit searches.
+
+### Known limitations / Limites
+- Recette réelle navigateur/API/Letterboxd et PDF AcroForm complet à faire. / Real browser/API/Letterboxd acceptance and complete AcroForm export pending.
+
+## Formulaire / Form 1.0.0 — 2026-12-30
 
 - Première version publique préparée : PDF interactif de 14 pages, 97 champs, consignes permanentes, citations et références UQAM-APA.
 - Intégration des 16 notes pédagogiques, analyse de trois séquences, réception critique régionale, grille pondérée et rédaction.
