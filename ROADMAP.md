@@ -1,6 +1,6 @@
 # Feuille de route / Roadmap
 
-**2027-01-01 — GNU Formulaire Critique Film + GNU FilmCritic — révision documentaire / Documentation revision 4**
+**2027-01-01 — GNU Formulaire Critique Film + GNU FilmCritic — révision documentaire / Documentation revision 5**
 Légende / Legend: [x] livré et vérifié au niveau indiqué / delivered and checked at stated level; [ ] à faire, même si code ébauché / pending even if initial code exists. Les versions du PDF et de l'application sont indépendantes. / PDF and app versions are independent.
 
 ## A. Formulaire / Form v1.0.0 (2026-12-30)
@@ -91,6 +91,20 @@ Exigences / Requirements: FR-01–FR-10, FR-19–FR-22; NFR-01–NFR-11 selon ma
 - [ ] Gestion des quotas, annulation, erreurs réseau, signalement des sources indisponibles, droits de données, relais facultatif. / Quotas, cancellation, network errors, data rights, optional relay.
 - [ ] Adapter recherche par URL Letterboxd/RT avec autorisation officielle ou correspondance manuelle; aucun scraping. / Authorized or manual matching only.
 - [ ] Tests de fumée, de régression et couverture; CI verte avant fusion. / Smoke/regression and coverage; green CI.
+
+### C.1. 0.2.0-alpha.1 — itération locale / local iteration
+
+Livrable / Deliverable : candidat de développement, pas une recette alpha approuvée. / Development candidate, not an accepted alpha. RFC 0003, FR-03–06, FR-10, NFR-04/09/11.
+- [x] Éditeur d’observations (repère, catégorie, appréciation, texte), validation atomique, identifiant et chronomètre préservés par test unitaire. / Note editor, atomic validation, ID and timer preserved in unit test.
+- [x] Persistance du mode de sources et ordre de priorité sans clés; test de normalisation et comparaison sur identifiants communs sans conflit. / Source mode and priority persistence implemented; key-free normalization and ID comparison tested.
+- [x] Annulation et délai global (18 s), gestion distincte des erreurs 429/401/403/délai, avertissement des sources manuelles; tests réseau simulés. / Cancellation and global deadline, distinct errors, manual provider warning; mocked network tests.
+- [x] Plan d’import JSON avec décompte, rejet d’observations malformées, transaction sans remplacement implémentée; plan et validation du modèle testés. / Counted JSON import plan, malformed note rejection, no-replacement transaction implemented; plan and model validation tested.
+- [x] Indicateurs d’état et instructions d’installation, sauvegarde de secours JSON en cas d’échec; écran de visionnement conserve la maquette. / State indicators and installation guidance, emergency JSON export on failure; viewing mock-up retained.
+- [x] Cahiers r5 FR/EN, RFC, manuels et scénarios de recette mis à jour; 28 tests JS et contrôle de traçabilité; formulaire historique inchangé. / Updated r5 bilingual specs, RFC, manuals and acceptance scenarios; 28 JS tests and traceability check; historical form unchanged.
+- [ ] Exécuter la recette Chromium complète (nouveaux scénarios de 0.2), vérifier IndexedDB et hors ligne en navigateur réel, puis iOS/Android et accessibilité. / Execute full Chromium acceptance, actual IndexedDB and offline trials, then physical iOS/Android and accessibility.
+- [ ] Valider les trois fournisseurs autorisés et la prévisualisation CSV Letterboxd (aucune publication); confirmer objectifs et appareil de référence. / Validate three authorized providers and actual CSV preview (no submission); confirm targets and reference device.
+- [ ] Synchroniser le dépôt de développement et l’intégralité des fichiers / de l’historique avant merge; confirmer CI distante. / Synchronize full development repository and history before merge; confirm remote CI.
+- [ ] Accepter v0.2 après recette indépendante et correction des écarts bloquants. / Accept v0.2 after independent acceptance and blocking fixes.
 
 ## D. v0.3 — intégration du formulaire / full form integration
 

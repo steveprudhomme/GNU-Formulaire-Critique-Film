@@ -2,6 +2,14 @@
 
 Deux séries de versions indépendantes / Two independent version series. Format inspiré de Keep a Changelog et SemVer.
 
+## Application 0.2.0-alpha.1 — 2027-01-01 — Candidat mobile / Mobile candidate
+
+- Éditeur des observations : texte, catégorie, appréciation et minutage, sans altérer le chronomètre. / Observation editor: text, category, assessment and timestamp without altering timer.
+- Préférences des sources et priorité locales sans clé; comparaison des valeurs avec identifiants compatibles, confirmation de remplacement. / Local key-free provider preferences and priority; comparison of values with compatible IDs, overwrite confirmation.
+- Annulation des recherches et délai global de 18 s, signalement de quotas, accès refusés et sources manuelles. / Cancel searches, 18 s global deadline, quota, access denial and manual sources.
+- Indicateurs de connexion, préparation hors ligne et enregistrement; instructions PWA selon navigateur, JSON de secours et import transactionnel sans remplacement. / Connection, offline-readiness and save indicators; browser PWA instructions, emergency JSON and transactional no-replacement restore.
+- Cahiers r5, RFC 0003, 28 tests JS; schéma v1 et formulaire 1.0.0 inchangés. Recette navigateur, appareils physiques, fournisseurs et import réel encore ouverts. / r5 specifications, RFC 0003, 28 JS tests; schema v1 and form 1.0.0 unchanged. Browser acceptance, physical devices, providers and live import still open.
+
 ## Application 0.1.2 — 2027-01-01 — Évaluation, export et thèmes / Rating, export and themes
 
 - Dix curseurs et équivalent sur 5; aucun changement de poids ni de note personnelle. / Ten sliders and equivalent out of 5; weights and personal rating unchanged.
