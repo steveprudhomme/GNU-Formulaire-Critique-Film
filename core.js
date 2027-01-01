@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-export const VERSION='0.1.1';
+export const VERSION='0.1.2';
 export const CRITERIA=[['narrative',15],['direction',15],['performance',10],['image',10],['edit',10],['sound',10],['themes',10],['originality',5],['impact',10],['coherence',5]];
 export const CATEGORIES=['image','music','sound','characters','edit','story','themes','emotion','scene'];
 export const SOURCES=['wikidata','tmdb','omdb','imdb','letterboxd','rottentomatoes','allocine','mediafilm'];
