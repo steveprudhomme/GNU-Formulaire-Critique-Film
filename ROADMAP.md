@@ -75,7 +75,7 @@ Exigences / Requirements: FR-07, FR-09–10, FR-12, FR-14, FR-19–22, NFR-01–
 - [ ] Recette navigateur et appareils: sliders à 320/393 px, clavier, contraste des deux palettes, persistance; ouvrir et examiner les six fichiers. / Browser and device acceptance, keyboard, contrast, persistence, open all six outputs.
 - [ ] FR-12 : générer le formulaire LaTeX réellement rempli (97 champs), FR/EN; ne pas confondre avec la synthèse imprimable. / Generate the actual filled LaTeX form (97 fields) FR/EN, distinct from the printable summary.
 - [ ] Vérifier le CSV dans l’importateur Letterboxd et les règles de chaque plateforme; ne connecter une API de publication qu’après autorisation et confirmation explicite. / Verify actual CSV import and platform rules; connect publication APIs only after authorization and explicit confirmation.
-- [ ] Publication Pages 0.1.2 et vérification de la version en service. / Publish Pages 0.1.2 and verify live version.
+- [x] [Démo Pages 0.1.2](https://steveprudhomme.github.io/GNU-Formulaire-Critique-Film/?v=0.1.2) publiée (commit distant aad33b0, run Pages 3 réussi); navigateur réel : 85/100 → 4,5/5, six cartes, cinq destinations, aperçu IMDb et Facebook, Jour/Nuit, préférence conservée au rechargement, priorité du mode discret vérifiés. / Pages demo published; live browser: 85/100 → 4.5/5, six cards, five destinations, IMDb/Facebook previews, Day/Night, preference reload and discreet override verified.
 
 ## C. v0.2 — recette mobile et sources / mobile and source acceptance
 
