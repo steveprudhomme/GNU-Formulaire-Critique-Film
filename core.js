@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-export const VERSION='0.1.0';
+export const VERSION='0.1.1';
 export const CRITERIA=[['narrative',15],['direction',15],['performance',10],['image',10],['edit',10],['sound',10],['themes',10],['originality',5],['impact',10],['coherence',5]];
 export const CATEGORIES=['image','music','sound','characters','edit','story','themes','emotion','scene'];
 export const SOURCES=['wikidata','tmdb','omdb','imdb','letterboxd','rottentomatoes','allocine','mediafilm'];
@@ -10,6 +10,8 @@ export function newReview(){return {schema:1,id:id(),created:new Date().toISOStr
 export function elapsed(r,now=Date.now()){return Math.max(0,Math.floor(Number(r.elapsed)||0)+(r.runningSince==null?0:Math.max(0,Math.floor((now-r.runningSince)/1000))));}
 export function timecode(s){s=Math.max(0,Math.floor(Number(s)||0));return [Math.floor(s/3600),Math.floor(s/60)%60,s%60].map(x=>String(x).padStart(2,'0')).join(':');}
 export function parseTime(s){if(!/^\d{1,4}:\d{2}:\d{2}$/.test(s))return null;const [h,m,x]=s.split(':').map(Number);return m<60&&x<60?h*3600+m*60+x:null;}
+// Set elapsed time in HH:MM:SS without changing the playback state or existing notes.
+export function setTimerTime(r,input,now=Date.now()){const value=parseTime(input);if(value===null)return false;r.elapsed=value;if(r.runningSince!==null)r.runningSince=now;return true;}
 export function toggleTimer(r,now=Date.now()){if(r.runningSince===null) r.runningSince=now;else {r.elapsed=elapsed(r,now);r.runningSince=null;}return r;}
 export function score(r){let weight=0,total=0,scored=0,unrated=0;for(const [k,w] of CRITERIA){const v=r.scores[k]?.value;if(v==='na')continue;if(typeof v==='number'&&v>=0&&v<=10){weight+=w;total+=v*w;scored++;}else unrated++;}return {value:weight?Math.round(100*total/weight)/10:null,weight,scored,unrated,complete:unrated===0&&weight>0};}
 export function mergeFields(r,candidate,keys,allowOverwrite=false){const src=candidate.source;for(const k of keys){if(!META.includes(k)||!candidate.fields[k]||(!allowOverwrite&&r.film[k]))continue;r.film[k]=String(candidate.fields[k]);r.provenance[k]={source:src,url:candidate.url,accessed:new Date().toISOString().slice(0,10)};}return r;}
