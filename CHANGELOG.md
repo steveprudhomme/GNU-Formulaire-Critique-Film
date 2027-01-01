@@ -2,6 +2,14 @@
 
 Deux séries de versions indépendantes / Two independent version series. Format inspiré de Keep a Changelog et SemVer.
 
+## Application 0.1.2 — 2027-01-01 — Évaluation, export et thèmes / Rating, export and themes
+
+- Dix curseurs et équivalent sur 5; aucun changement de poids ni de note personnelle. / Ten sliders and equivalent out of 5; weights and personal rating unchanged.
+- Six cartes de formats, HTML autonome et BibTeX des données connues, PDF de synthèse distinct du formulaire historique. / Six format cards, standalone HTML and known-data BibTeX, printable summary distinct from historical form.
+- Aperçus de partage manuel Letterboxd, IMDb, Rotten Tomatoes, AlloCiné et Facebook. / Manual sharing previews for five destinations.
+- Préférence Jour/Nuit locale; mode discret maintenu. / Local Day/Night preference; discreet mode retained.
+- Cahiers r4, RFC, tests et manuels FR/EN; schéma JSON v1 et PDF historique inchangés. / r4 specifications, RFC, tests and FR/EN manuals; schema v1 and historical PDF unchanged.
+
 ## Application 0.1.1 — 2027-01-01 — visionnement compact / Compact viewing
 
 ### Changed / Modifié

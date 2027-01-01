@@ -1,6 +1,6 @@
 # Feuille de route / Roadmap
 
-**2027-01-01 — GNU Formulaire Critique Film + GNU FilmCritic — révision documentaire / Documentation revision 3**
+**2027-01-01 — GNU Formulaire Critique Film + GNU FilmCritic — révision documentaire / Documentation revision 4**
 Légende / Legend: [x] livré et vérifié au niveau indiqué / delivered and checked at stated level; [ ] à faire, même si code ébauché / pending even if initial code exists. Les versions du PDF et de l'application sont indépendantes. / PDF and app versions are independent.
 
 ## A. Formulaire / Form v1.0.0 (2026-12-30)
@@ -63,12 +63,26 @@ Exigences / Requirements: FR-06, NFR-01–03 (T-FR-06, T-NFR-01–03). Demande S
 - [ ] Recette à 320/393 px et sur appareils réels, audit clavier/lecteur d’écran, hors ligne, mesures NFR-03 et validation de la maquette par Steve. / Acceptance at 320/393 px and on real devices, keyboard/screen reader audit, offline, NFR-03 measurements and mock-up approval by Steve.
 - [x] Publier la [démo 0.1.1](https://steveprudhomme.github.io/GNU-Formulaire-Critique-Film/?v=0.1.1) et vérifier sur navigateur réel le réglage manuel en pause et en marche, le rejet de 00:60:01, les notes horodatées préservées et la bascule FR/EN. / Publish demo 0.1.1; verify manual adjustment paused and running, invalid timestamp rejection, retained note times and FR/EN switch in live browser.
 
+### B.3. v0.1.2 — évaluation, export et thèmes / rating, export and themes
+
+Exigences / Requirements: FR-07, FR-09–10, FR-12, FR-14, FR-19–22, NFR-01–02. Maquettes du propriétaire, 2027-01-01; 34 exigences traçables (22 FR + 12 NFR). / Owner mock-ups, 34 traceable requirements.
+
+- [x] Grille harmonisée : dix curseurs 0–10, poids historiques, total /100, équivalent indicatif /5, options non évalué/sans objet et justification; note personnelle indépendante. / Harmonized rubric with ten sliders, historical weights, weighted score, indicative equivalent, missing/N/A states, justification and independent personal rating.
+- [x] Six cartes de sortie avec pictogrammes : PDF de synthèse imprimable, Markdown, CSV Letterboxd, JSON, HTML autonome, BibTeX des données et liens connus. / Six file cards: printable summary PDF, Markdown, Letterboxd CSV, JSON, standalone HTML and known-data BibTeX.
+- [x] Cinq destinations avec aperçu, copie et ouverture manuelle : Letterboxd, IMDb, Rotten Tomatoes, AlloCiné, Facebook (court ou long). Aucun envoi automatique. / Five targets with preview, copy and manual opening; Facebook short/long. No automatic submission.
+- [x] Jour/Nuit dans l’en-tête, choix local mémorisé; mode discret sombre sans effacer la préférence. / Header Day/Night preference stored locally; discreet mode stays dark without erasing preference.
+- [x] Cahiers r4 FR/EN, RFC, manuels, tests unitaires de conversion, sécurité HTML, BibTeX, aperçus et thèmes. / r4 bilingual requirements, RFC, manuals and focused tests.
+- [ ] Recette navigateur et appareils: sliders à 320/393 px, clavier, contraste des deux palettes, persistance; ouvrir et examiner les six fichiers. / Browser and device acceptance, keyboard, contrast, persistence, open all six outputs.
+- [ ] FR-12 : générer le formulaire LaTeX réellement rempli (97 champs), FR/EN; ne pas confondre avec la synthèse imprimable. / Generate the actual filled LaTeX form (97 fields) FR/EN, distinct from the printable summary.
+- [ ] Vérifier le CSV dans l’importateur Letterboxd et les règles de chaque plateforme; ne connecter une API de publication qu’après autorisation et confirmation explicite. / Verify actual CSV import and platform rules; connect publication APIs only after authorization and explicit confirmation.
+- [ ] Publication Pages 0.1.2 et vérification de la version en service. / Publish Pages 0.1.2 and verify live version.
+
 ## C. v0.2 — recette mobile et sources / mobile and source acceptance
 
 Responsable / Owner: développement + test utilisateur / development + user testing.
 Livrable / Deliverable: alpha installable, gestion de conflits fiable.
 Recette / Acceptance: `npm run verify` + `npm run browser-test`; note test à 00:12:34 conservée hors ligne; trois sources autorisées vérifiées (FR-04). / Note retained offline; three authorized providers verified (FR-04).
-Exigences / Requirements: FR-01–FR-10; NFR-01–NFR-11 selon matrice; revue D-01–D-04/D-07/D-08. / FR-01–FR-10; NFR-01–NFR-11 per matrix; review D-01–D-04/D-07/D-08.
+Exigences / Requirements: FR-01–FR-10, FR-19–FR-22; NFR-01–NFR-11 selon matrice; revue D-01–D-04/D-07/D-08. / FR-01–FR-10; NFR-01–NFR-11 per matrix; review D-01–D-04/D-07/D-08.
 - [ ] Approuver cibles et appareil de référence puis chronométrer NFR-03, NFR-09 et NFR-11; 20 essais de stockage et preuve hors ligne NFR-04. / Approve targets/reference device, time NFR-03, NFR-09 and NFR-11; 20 saves and NFR-04 offline evidence.
 - [ ] Recette indépendante : FR-01–FR-10, qualité M du jalon; preuves et échecs bloquants selon plan. / Independent acceptance: FR-01–FR-10 and milestone M quality; evidence and blockers per plan.
 - [ ] Tests débutant, clavier, contraste, 320 px, zoom, lecteur d’écran, WCAG 2.2 AA + 3.1.5 cible. / Beginner and accessibility trials.
