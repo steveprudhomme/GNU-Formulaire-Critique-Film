@@ -49,7 +49,8 @@ Recette / Acceptance: `npm run verify`; 8 besoins, 30 exigences (18 FR et 12 NFR
 - [x] Séparer conception, contrats d'interface, données et règles; plan de recette, conditions bloquantes, RFI/RFP si mandat externe; gabarits RFC originaux et bibliographie. / Separate design, interface contracts, data and rules; acceptance plan, blockers, conditional RFI/RFP, original RFC templates and references.
 - [x] Contrôler la traçabilité et parité dans la commande standard, générer et vérifier les cahiers bilingues. / Check traceability/parity in standard command, generate and inspect bilingual specifications.
 - [ ] Approbation de la base r2 par Steve, nomination des responsables et validation des cibles (D-01; décision proposée 2027-01-15). / Steve’s approval of r2 baseline, appoint owners and validate targets (D-01; proposed decision 2027-01-15).
-- [ ] Synchroniser r2 et la branche de développement sur GitHub sans écraser main; permission d’écriture API refusée le 2027-01-01 (403). / Sync r2 and development branch to GitHub without overwriting main; API write permission refused 2027-01-01 (403).
+- [x] Publier le ROADMAP, les cahiers FR/EN et leurs références dans une [branche documentaire GitHub](https://github.com/steveprudhomme/GNU-Formulaire-Critique-Film/tree/docs/filmcritic-spec-r2) distincte, vérifiée le 2027-01-01. / Publish the roadmap, FR/EN specifications and references to a separate documentation branch, verified 2027-01-01.
+- [ ] Synchroniser intégralement r2 et la branche de développement, y compris l’historique et les outils, sans écraser main; permission d’écriture API refusée (403). / Fully synchronize r2 and development branch, including history and tools, without overwriting main; API write permission refused (403).
 
 ## C. v0.2 — recette mobile et sources / mobile and source acceptance
 
